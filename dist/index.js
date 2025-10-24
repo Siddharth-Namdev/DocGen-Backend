@@ -28,10 +28,10 @@ app.use(express_1.default.urlencoded({ extended: true }));
 // Connect to MongoDB
 mongoose_1.default.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/dockgen')
     .then(() => {
-    console.log('✅ Connected to MongoDB');
+    console.log(' Connected to MongoDB');
 })
     .catch((error) => {
-    console.error('❌ MongoDB connection error:', error);
+    console.error(' MongoDB connection error:', error);
     process.exit(1);
 });
 // Routes
@@ -48,9 +48,9 @@ app.get('/health', (req, res) => {
 app.use(errorHandler_1.errorHandler);
 // Start server
 app.listen(PORT, () => {
-    console.log(`🚀 DockGen AI Backend running on port ${PORT}`);
-    console.log(`📊 Health check: http://localhost:${PORT}/health`);
-    console.log(`🔑 CORS enabled for: https://dock-generator-client.vercel.app, http://localhost:3000`);
+    console.log(` DockGen AI Backend running on port ${PORT}`);
+    console.log(` Health check: http://localhost:${PORT}/health`);
+    console.log(` CORS enabled for: https://dock-generator-client.vercel.app, http://localhost:3000`);
 });
 exports.default = app;
 //# sourceMappingURL=index.js.map
